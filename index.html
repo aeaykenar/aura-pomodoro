@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Aura Pomodoro | Focus & Flow</title>
+    <meta name="description" content="A premium, aesthetic Pomodoro timer to enhance your productivity and focus.">
+    <meta name="theme-color" content="#17182a">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="Aura">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="icon" href="icons/aura-icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="icons/aura-icon-192.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <header>
+            <div class="logo">AURA</div>
+            <button id="settings-btn" class="icon-btn" title="Settings" aria-label="Open settings">
+                <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+            </button>
+        </header>
+
+        <main>
+            <section class="timer-section">
+                <div class="stats-grid" aria-label="Today stats">
+                    <div class="stat-card">
+                        <span id="today-focus-count">0</span>
+                        <p>Focuses</p>
+                    </div>
+                    <div class="stat-card">
+                        <span id="today-focus-minutes">0m</span>
+                        <p>Today</p>
+                    </div>
+                    <div class="stat-card">
+                        <span id="cycle-count">0/4</span>
+                        <p>Cycle</p>
+                    </div>
+                </div>
+
+                <div class="mode-switcher">
+                    <button class="mode-btn active" data-mode="pomodoro">Focus</button>
+                    <button class="mode-btn" data-mode="shortBreak">Short Break</button>
+                    <button class="mode-btn" data-mode="longBreak">Long Break</button>
+                </div>
+
+                <div class="timer-display">
+                    <div class="progress-ring">
+                        <svg class="progress-ring-svg" width="340" height="340" viewBox="0 0 340 340">
+                            <circle class="progress-ring-bg" cx="170" cy="170" r="160"></circle>
+                            <circle id="timer-progress" class="progress-ring-fill" cx="170" cy="170" r="160"></circle>
+                        </svg>
+                        <div class="timer-content">
+                            <h1 id="timer-text" aria-live="polite">25:00</h1>
+                            <p id="timer-label">Time to focus</p>
+                            <span id="active-task-label">No active task</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="controls">
+                    <button id="start-btn" class="main-btn" aria-label="Start or pause timer">
+                        <span aria-hidden="true">&gt;</span>
+                        START
+                    </button>
+                    <button id="reset-btn" class="secondary-btn" aria-label="Reset timer">
+                        <span aria-hidden="true">R</span>
+                        RESET
+                    </button>
+                </div>
+            </section>
+
+            <section class="tasks-section">
+                <div class="section-header">
+                    <h2>Tasks</h2>
+                    <div class="header-actions">
+                        <button id="clear-completed-btn" class="text-btn">Clear done</button>
+                        <button id="add-task-btn" class="icon-btn-small" aria-label="Add task">
+                            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                        </button>
+                    </div>
+                </div>
+                <div id="task-input-container" class="hidden">
+                    <input type="text" id="task-input" placeholder="What are you working on?">
+                    <input type="number" id="task-estimate-input" aria-label="Estimated pomodoros" title="Estimated pomodoros" value="1" min="1" max="12">
+                    <button id="save-task-btn">Add</button>
+                </div>
+                <p id="empty-tasks" class="empty-state">No tasks yet.</p>
+                <ul id="task-list">
+                    <!-- Tasks will be injected here -->
+                </ul>
+            </section>
+        </main>
+
+        <!-- Settings Modal -->
+        <div id="settings-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="settings-title">
+            <div class="modal-content glass">
+                <div class="modal-header">
+                    <h3 id="settings-title">Settings</h3>
+                    <button id="close-settings" class="close-btn" aria-label="Close settings">&times;</button>
+                </div>
+                <div class="settings-body">
+                    <div class="setting-item">
+                        <label>Focus (min)</label>
+                        <input type="number" id="pref-pomodoro" value="25" min="1" max="60">
+                    </div>
+                    <div class="setting-item">
+                        <label>Short Break (min)</label>
+                        <input type="number" id="pref-short" value="5" min="1" max="30">
+                    </div>
+                    <div class="setting-item">
+                        <label>Long Break (min)</label>
+                        <input type="number" id="pref-long" value="15" min="1" max="60">
+                    </div>
+                    <div class="setting-item toggle">
+                        <label>Auto-start Breaks</label>
+                        <input type="checkbox" id="pref-auto-break">
+                    </div>
+                    <div class="setting-item toggle">
+                        <label>Sound Notification</label>
+                        <input type="checkbox" id="pref-sound" checked>
+                    </div>
+                    <div class="setting-item toggle">
+                        <label>Desktop Notification</label>
+                        <input type="checkbox" id="pref-notifications">
+                    </div>
+                    <div class="setting-item">
+                        <label>Sound</label>
+                        <select id="pref-sound-choice">
+                            <option value="chime">Chime</option>
+                            <option value="soft">Soft Bell</option>
+                            <option value="ambient">Ambient Ping</option>
+                        </select>
+                    </div>
+                    <div class="setting-item">
+                        <label>Theme</label>
+                        <select id="pref-theme">
+                            <option value="aura">Aura</option>
+                            <option value="forest">Forest</option>
+                            <option value="ocean">Ocean</option>
+                        </select>
+                    </div>
+                </div>
+                <button id="save-settings" class="main-btn">Save Changes</button>
+            </div>
+        </div>
+    </div>
+
+    <audio id="notification-sound" src="https://assets.mixkit.co/active_storage/sfx/2869/2869-preview.mp3"></audio>
+    <script src="script.js"></script>
+</body>
+</html>

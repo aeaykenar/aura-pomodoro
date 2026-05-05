@@ -1,0 +1,32 @@
+{
+  "name": "Aura Pomodoro",
+  "short_name": "Aura",
+  "description": "A focused Pomodoro timer with tasks, themes, stats, and offline support.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#17182a",
+  "theme_color": "#17182a",
+  "categories": ["productivity", "utilities"],
+  "icons": [
+    {
+      "src": "icons/aura-icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icons/aura-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icons/aura-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
